@@ -32,15 +32,8 @@ services:
       - net.ipv4.conf.all.src_valid_mark=1
 
     networks:
-      wg:
-        interface_name: eth0
-        ipv4_address: "${WG_DOCKER_IP}"
-        gw_priority: 1
-
       proxy:
-        interface_name: eth1
         ipv4_address: "${WG_PROXY_IP}"
-        gw_priority: 0
   caddy:
      image: caddy:2-alpine
      container_name: caddy
@@ -60,12 +53,6 @@ services:
         ipv4_address: "${CADDY_DOCKER_IP}"
 
 networks:
-  wg:
-    driver: bridge
-    ipam:
-      config:
-        - subnet: "${WG_DOCKER_SUBNET}"
-
   proxy:
     driver: bridge
     ipam:
