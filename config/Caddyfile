@@ -1,5 +1,4 @@
-https://localhost {
-    bind 0.0.0.0
+{$CADDY_FQDN} {
     tls internal
     reverse_proxy wg-easy:51821
 }
